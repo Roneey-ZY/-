@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
-[assembly:AssemblyVersion("4.0.0.0")]
+[assembly:AssemblyVersion("4.5.0.0")]
 [assembly:AssemblyProduct("竞引力")]
 [ComVisible(true),ClassInterface(ClassInterfaceType.AutoDual)]
 public sealed class Vault {
@@ -42,12 +42,12 @@ public sealed class Vault {
         if(sqlite3_open16(path,out db)!=0)throw new IOException("无法打开数据库");
         if(Query("PRAGMA quick_check")!="ok")throw new IOException("数据库校验失败，请保留原文件并检查备份。");
         string ver=Query("PRAGMA user_version");
-        if(ver!="1" && !(ver=="0" && Query("select count(*) from sqlite_master")=="0"))throw new IOException("数据库版本不兼容，已阻止旧程序写入。");
+        if(ver!="2" && ver!="1" && !(ver=="0" && Query("select count(*) from sqlite_master")=="0"))throw new IOException("数据库版本不兼容，已阻止旧程序写入。");
         Query("PRAGMA synchronous=FULL");
         if(ver=="0"){
             Query("BEGIN IMMEDIATE");
             Query("CREATE TABLE state(id INTEGER PRIMARY KEY CHECK(id=1),content TEXT NOT NULL,version TEXT NOT NULL)");
-            Query("PRAGMA user_version=1");Query("COMMIT");
+            Query("PRAGMA user_version=2");Query("COMMIT");
         }
         string old=Query("SELECT version FROM state");
         if(old!=""){
@@ -58,7 +58,77 @@ public sealed class Vault {
                 Query("UPDATE state SET version="+Quote(VersionName));
             }
         }
+        Query("CREATE TABLE IF NOT EXISTS notices(id TEXT PRIMARY KEY)");
+        if(ver=="1")Query("PRAGMA user_version=2");
     }
+    internal Action<string> Alert;
+    internal Action Minimize;
+    public void Tray(){Minimize();}
+    public void Notify(string message){Alert(message);}
+    public bool Once(string today,string summary){
+        string key=Hash(today+"|"+summary);
+        if(Query("SELECT id FROM notices WHERE id="+Quote(key))!="")return false;
+        Query("INSERT INTO notices VALUES("+Quote(key)+")");
+        return true;
+    }
+    public string Daily(string value){
+        try{
+            string name="daily-"+DateTime.Now.ToString("yyyyMMdd")+"-";
+            if(Directory.GetFiles(backup,name+"*.json").Length==0){
+                Snapshot(value,name);
+                var files=new DirectoryInfo(backup).GetFiles("daily-*.json");
+                Array.Sort(files,(a,b)=>String.CompareOrdinal(b.Name,a.Name));
+                for(int i=30;i<files.Length;i++)if(System.Text.RegularExpressions.Regex.IsMatch(files[i].Name,@"^daily-\d{8}-\d{8}-\d{6}-\d{7}\.json$"))files[i].Delete();
+            }
+            return "";
+        }catch(Exception e){return e.Message;}
+    }
+    static string FileId(byte[] bytes){
+        string ext;
+        if(bytes.Length<8||bytes.Length>15728640)throw new IOException("证书大小须在 15 MB 以内");
+        if(Encoding.ASCII.GetString(bytes,0,5)=="%PDF-")ext=".pdf";
+        else if(BitConverter.ToString(bytes,0,8)=="89-50-4E-47-0D-0A-1A-0A")ext=".png";
+        else if(bytes[0]==255&&bytes[1]==216&&bytes[2]==255)ext=".jpg";
+        else throw new IOException("仅接受 PDF、PNG、JPEG 文件");
+        using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant()+ext;
+    }
+    string AssetPath(string id,bool mirror){
+        if(id==null||!System.Text.RegularExpressions.Regex.IsMatch(id,@"\A[a-f0-9]{64}\.(pdf|png|jpg)\z"))throw new IOException("证书标识不正确");
+        var folder=Path.Combine(mirror?backup:dir,"Certificates");
+        Directory.CreateDirectory(folder);
+        return Path.Combine(folder,id);
+    }
+    void WriteAsset(string id,byte[] bytes,bool mirror){
+        string path=AssetPath(id,mirror);
+        if(File.Exists(path)&&HashFile(path)==id)return;
+        string tmp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes,0,bytes.Length);f.Flush(true);}
+        if(HashFile(tmp)!=id)throw new IOException("证书写入校验失败");
+        if(File.Exists(path))File.Replace(tmp,path,null);else File.Move(tmp,path);
+    }
+    string HashFile(string path){try{return FileId(File.ReadAllBytes(path));}catch{return "";}}
+    public string Put(string content,string expected){
+        byte[] data=Convert.FromBase64String(content);
+        string id=FileId(data);
+        if(expected!=""&&id!=expected)throw new IOException("证书校验失败");
+        WriteAsset(id,data,true);WriteAsset(id,data,false);
+        return id;
+    }
+    public string ReadCertificate(string id){
+        string path=AssetPath(id,false),copy=AssetPath(id,true);
+        if(HashFile(path)!=id){
+            if(HashFile(copy)!=id)throw new IOException("未找到有效证书，请导入含附件的完整备份");
+            WriteAsset(id,File.ReadAllBytes(copy),false);
+        }
+        var bytes=File.ReadAllBytes(path);
+        if(HashFile(copy)!=id)WriteAsset(id,bytes,true);
+        return Convert.ToBase64String(bytes);
+    }
+    public void ViewCertificate(string id){
+        ReadCertificate(id);
+        Process.Start(new ProcessStartInfo(AssetPath(id,false)){UseShellExecute=true});
+    }
+
     static string VersionName {get{return Assembly.GetExecutingAssembly().GetName().Version.ToString();}}
     static string Tag(){return DateTime.Now.ToString("yyyyMMdd-HHmmss-fffffff");}
     internal void Close(){sqlite3_close(db);}
@@ -109,7 +179,7 @@ class App:Form {
         Application.EnableVisualStyles();
         bool first;
         using(var mutex=new Mutex(true,"Local\\JingYinLi-"+DataDir().GetHashCode(),out first)){
-            if(!first){MessageBox.Show("竞引力已打开，请切换到原窗口。");return;}
+            if(!first){MessageBox.Show("竞引力已运行，请双击系统托盘中的竞引力图标。");return;}
             try{Application.Run(new App());}catch(Exception e){Fail(e);}
         }
     }
@@ -120,9 +190,41 @@ class App:Form {
         MessageBox.Show(e.Message+"\n数据目录："+DataDir()+"\n请勿删除该目录。","竞引力 · 启动失败");
 #endif
     }
+    NotifyIcon tray=new NotifyIcon();
+    System.Windows.Forms.Timer timer=new System.Windows.Forms.Timer();
+    void ShowMain(){
+        Show();WindowState=FormWindowState.Maximized;Activate();
+    }
+    void PrepareTray(){
+        tray.Icon=Icon;tray.Text="竞引力 4.5 · 双击打开";
+        var menu=new ContextMenuStrip();
+        menu.Items.Add("打开竞引力",null,(s,e)=>ShowMain());
+        menu.Items.Add("退出",null,(s,e)=>Close());
+        tray.ContextMenuStrip=menu;
+        tray.DoubleClick+=(s,e)=>ShowMain();
+        tray.BalloonTipClicked+=(s,e)=>ShowMain();
+#if !TEST
+        tray.Visible=true;
+#endif
+        store.Alert=message=>{
+#if !TEST
+            BeginInvoke((Action)(()=>tray.ShowBalloonTip(9000,"竞引力 · 日程提醒",message,ToolTipIcon.Info)));
+#endif
+        };
+        store.Minimize=()=>BeginInvoke((Action)(()=>Hide()));
+        timer.Interval=60000;
+        timer.Tick+=async (s,e)=>{
+            if(web.CoreWebView2==null)return;
+            try{await web.CoreWebView2.ExecuteScriptAsync("window.checkToday && checkToday()");}
+            catch(Exception ex){Debug.WriteLine(ex.Message);}
+        };
+        timer.Start();
+        FormClosed+=(s,e)=>{timer.Stop();timer.Dispose();tray.Visible=false;tray.Dispose();};
+    }
+
     App(){
         home=DataDir();store=new Vault(home);
-        Text="竞引力    ·    4.0";Width=1380;Height=920;MinimumSize=new System.Drawing.Size(980,680);
+        Text="竞引力    ·    4.5";Width=1380;Height=920;MinimumSize=new System.Drawing.Size(980,680);
         Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition=FormStartPosition.CenterScreen;
 #if !TEST
@@ -130,7 +232,7 @@ class App:Form {
 #endif
         web.Dock=DockStyle.Fill;Controls.Add(web);
         FormClosed+=(s,e)=>{web.Dispose();store.Close();};
-        Shown+=Start;
+        PrepareTray();Shown+=Start;
     }
     async void Start(object sender,EventArgs e){
         try{
