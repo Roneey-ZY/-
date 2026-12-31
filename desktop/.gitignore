@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/README.md
+!/index.html
+!/App.cs
+!/Setup.cs
+!/build.ps1
+!/test.js
