@@ -1,0 +1,436 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><title>竞引力 V4.0 · 我的竞赛空间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#192337;font:14px Arial,"Microsoft Yahei",sans-serif;--blue:#2369ef;--line:#edf0f5;--mut:#788499}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #e4e8ef;border-radius:10px;background:white;padding:10px 14px}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.17s}button:hover,.row:hover{background:#f1f6ff;color:var(--blue)}button:active{transform:scale(.97)}svg{width:18px;height:18px;flex:none;stroke-width:1.8}.primary,.primary:hover{background:var(--blue);color:white;border-color:transparent;box-shadow:0 4px 10px #2069ef20}.primary:hover{filter:brightness(1.1)}aside{position:fixed;inset:0 auto 0 0;width:214px;padding:30px 17px 20px;background:white;border-right:1px solid #e8edf4;display:flex;flex-direction:column;overflow:auto}.logo{display:flex;align-items:center;font-size:23px;letter-spacing:1px;font-weight:bold;gap:10px;margin:0 12px 35px}.logo svg{width:38px;height:38px}.nav{background:none;border:none;width:100%;justify-content:start;gap:13px;margin:2px 0;color:#505d72;padding:12px 15px}.nav b{margin-left:auto;font:13px Arial}.on{color:var(--blue)!important;background:#eaf2ff!important;font-weight:bold}small,.mut{color:var(--mut);font-size:12px}.group{display:block;margin:26px 15px 10px}.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.flex,header,.row{display:flex;align-items:center;gap:12px}.between,header{justify-content:space-between}main{margin-left:214px;padding:32px 3vw;max-width:1650px}h1,h2,h3,p{margin:0}h1{font-size:27px}h2{font-size:18px}header{margin-bottom:27px}.search{background:white;border:1px solid #e7ebf2;border-radius:11px;padding:0 12px;color:#8691a5}.search input{border:none;width:145px;padding-left:0;outline:none}.columns{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:22px}.panel,.hero{border-radius:20px;background:white;box-shadow:0 3px 14px #1d376505,0 0 0 1px #e9edf480;overflow:hidden;margin-bottom:22px;padding:23px}.hero{position:relative;background:linear-gradient(115deg,#eaf4ff,#c4dfff);padding:28px;height:218px}.hero>*{position:relative}.hero .art{position:absolute;right:0;bottom:0;height:100%;width:100%}.hero h2{font-size:22px;margin:0 0 9px}.hero p{color:#526988;font-size:13px}.stats{display:flex;gap:clamp(20px,3vw,60px);margin-top:38px}.stats button{display:block;text-align:left;border:none;background:none;padding:0;color:#536783;font-size:13px}.stats strong{display:block;color:#12294e;font-size:31px;margin-top:7px}.stats button:hover strong{color:var(--blue)}.link{color:var(--blue);border:none;background:none;font-size:13px;padding:5px}.tabs{margin:18px 0 6px;gap:5px}.tabs button{border:none;padding:7px 13px;font-size:13px;color:#69778c}.row{padding:17px 0;border-top:1px solid var(--line);cursor:pointer}.badge{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;flex:none;color:var(--c);background:color-mix(in srgb,var(--c) 10%,white)}.badge svg{width:23px;height:23px}.grow{flex:1;min-width:0}.name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}.tag{font-size:12px;padding:5px 9px;border-radius:7px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 9%,white)}.row>svg{color:#aab4c5;width:15px}.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:5px;margin-top:17px}.cal>*{display:grid;place-items:center;height:31px}.cal button{border:none;padding:0;width:31px;border-radius:50%;margin:auto;position:relative;font-size:13px}.cal .today{background:var(--blue);color:white}.dot:after{content:'';position:absolute;bottom:1px;width:4px;height:4px;background:#3484ff;border-radius:50%}.event{padding:16px 0;cursor:pointer}.event:hover{color:var(--blue)}.event+.event{border-top:1px solid var(--line)}.date{width:44px;text-align:center;border-radius:10px;background:#f4f7fc;padding:6px 0;color:#556681;font-size:11px}.date b{display:block;font-size:18px;margin-top:2px;color:#253653}dialog{border:0;border-radius:21px;width:620px;max-height:90vh;padding:28px;color:inherit;box-shadow:0 25px 90px #11254433}dialog::backdrop{background:#13274250;backdrop-filter:blur(5px)}.form{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}label{font-size:13px;color:#52617b;min-width:0}label>*{display:block;width:100%;margin-top:6px;color:#1c273a}.wide{grid-column:1/-1}a{color:var(--blue)}dialog p{line-height:1.9;margin:16px 0}textarea{resize:vertical}.empty{padding:40px 0;text-align:center;color:#8492aa}#toast{position:fixed;bottom:30px;left:50%;background:#192841;color:white;border-radius:12px;padding:13px 22px;z-index:8}#toast:empty{display:none}@media(max-width:1200px){aside{width:180px;padding:25px 10px}main{margin-left:180px;padding:26px 2vw}.columns{grid-template-columns:minmax(0,1fr) 277px;gap:16px}.panel,.hero{padding:19px}.stats{gap:20px}.hero .art{right:-10%}.row{gap:8px}}@media(max-width:1020px){.columns{display:block}.search input{width:95px}body{min-width:890px}}
+body{background:#f5f5f7;color:#1d1d1f;--blue:#0071e3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+aside{background:#ffffffcf;backdrop-filter:blur(24px);border-color:#e5e5e8;width:211px}.nav{font-size:14px;padding:11px 15px;color:#45454a}.nav b{color:#888990}.nav.on{background:#e6f1ff!important}.group{margin-top:21px}.logo{margin-bottom:27px}main{margin-left:211px;padding:30px 3.4vw}header{margin-bottom:23px}header button,.search{border-radius:13px;border-color:#e8e8ea}.primary{background:linear-gradient(#1286ff,#0071e3)}h1{letter-spacing:-1px;font-weight:650}.hero{height:193px;border-radius:24px;background:linear-gradient(105deg,#fff 15%,#e9f3ff 64%,#badbff);padding:29px 3%;box-shadow:0 3px 14px #293c5d06}.hero .art{width:58%;mask-image:linear-gradient(90deg,transparent,#000 50%)}.eyebrow{font-weight:600;color:#466082;letter-spacing:1px;font-size:13px}.stats{margin-top:25px;gap:0}.stats button{width:15.6%;color:#606b7d}.stats span,.tag,.meta{display:flex;align-items:center;gap:6px}.stats svg{width:16px;color:#007aff}.stats button:nth-child(3) svg{color:#ef9900}.stats strong{font:600 38px/1.2 "Segoe UI",Arial;letter-spacing:-1.5px;color:#15191f}.tools{margin:26px 0 18px}.tabs{margin:0;gap:6px}.tabs button{padding:8px 16px;background:none;border-radius:20px;color:#66666c;font-size:14px}.tabs .on{background:#222328!important;color:white!important;font-weight:500}.switch{gap:1px;background:#e5e5e9;padding:3px;border-radius:11px}.switch button{background:none;border:none;padding:6px 13px;border-radius:8px;color:#737378}.switch .active{background:white;color:#007aff;box-shadow:0 1px 4px #0002}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.item{border:none;display:grid;text-align:left;justify-content:stretch;padding:21px 22px;gap:14px;box-shadow:0 4px 16px #20294405,0 1px 3px #20294408;border-radius:21px;transition:transform .2s,box-shadow .2s}.item:hover{background:white;transform:translateY(-2px);box-shadow:0 8px 24px #10254512}.badge{background:linear-gradient(145deg,color-mix(in srgb,var(--c) 65%,white),var(--c));box-shadow:inset 0 1px 2px #ffffff65,0 4px 8px color-mix(in srgb,var(--c) 16%,transparent);color:white;width:42px;height:42px}.tag{justify-self:end;border-radius:20px;padding:6px 10px;font-weight:500}.tag svg{width:14px;height:14px}.cards .item{grid-template-columns:1fr auto}.cards .desc,.cards .meta{grid-column:1/-1}.desc{min-width:0}.desc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:600;line-height:1.45}.cards .desc b{height:46px}.desc small{display:block;margin-top:8px;color:#8c8c94;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.meta{font-size:13px;color:#73737b;justify-content:space-between}.cards .meta{border-top:1px solid #efeff2;padding-top:14px}.meta em{font-style:normal;color:#196ac4;font-weight:500}.list{background:white;border-radius:21px;overflow:hidden;padding:0 22px}.list .item{grid-template-columns:46px minmax(0,1fr) 210px 120px;width:100%;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);padding:16px 0}.list .item:hover{transform:none;background:#fafbff}.list .tag{grid-column:4;grid-row:1}.list .desc b{font-size:15px}.list .meta>*{width:50%}
+@media(max-width:1210px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stats button{width:17%}.hero .art{width:49%}.tabs button{padding:8px 11px}.search input{width:108px}main{padding:24px}aside{width:184px}main{margin-left:184px}.list .item{grid-template-columns:46px minmax(0,1fr) 164px 100px}}
+
+aside{padding-top:19px}.logo{margin-bottom:15px}.nav{padding:8px 14px;margin:1px 0}.group{margin:13px 14px 6px}.foot{padding-top:6px}dialog{width:780px}dialog .form{gap:11px 16px}dialog input,dialog select{padding:8px}main p{line-height:1.75;color:#727987;margin:14px 0}main .panel h2{margin-bottom:14px}.line{display:flex;width:100%;border:0;border-radius:0;border-top:1px solid #edf0f5;text-align:left;padding:16px 6px;gap:20px;font-weight:550}.line small{display:block;margin-top:6px;font-weight:400}.line b{color:#126cc5}.line svg{color:#bbc1cc}.columns>div{align-self:start}.columns .panel{height:fit-content}.track{background:linear-gradient(110deg,#fff,#e6f2ff);color:#506688}.track strong{font-size:34px;color:#142645}.meter{height:9px;border-radius:8px;background:#d9e6f4;overflow:hidden;margin:13px 0}.meter div{height:100%;background:linear-gradient(90deg,#006dff,#56b5ff)}.gold{background:linear-gradient(120deg,#192338,#324572 68%,#687ead);color:#ffe3ad;padding:32px}.gold h1{font-size:36px;color:white;margin-top:14px}.gold p{color:#fff}.gold svg{position:absolute;width:145px;height:145px;stroke-width:1.1;top:26px;right:9%;transform:rotate(10deg);filter:drop-shadow(0 8px 8px #17234355)}.medal{margin:0;display:flex;flex-direction:column;min-height:206px;text-align:center;gap:11px}.medal svg{color:#cb8826;width:46px;height:46px}.medal strong{color:#986418;font-size:18px}summary{cursor:pointer;font-weight:600}details.panel{margin-bottom:10px;padding:19px}details[open] summary{margin-bottom:18px} .cal .dot.today:after{background:white}
+
+
+aside{padding-top:19px}.logo{margin-bottom:15px}.nav{padding:8px 14px;margin:1px 0}.group{margin:13px 14px 6px}.foot{padding-top:6px}dialog{width:780px}dialog .form{gap:11px 16px}dialog input,dialog select{padding:8px}main p{line-height:1.75;color:#727987;margin:14px 0}main .panel h2{margin-bottom:14px}.line{display:flex;width:100%;border:0;border-radius:0;border-top:1px solid #edf0f5;text-align:left;padding:16px 6px;gap:20px;font-weight:550}.line small{display:block;margin-top:6px;font-weight:400}.line b{color:#126cc5}.line svg{color:#bbc1cc}.columns>div{align-self:start}.columns .panel{height:fit-content}.track{background:linear-gradient(110deg,#fff,#e6f2ff);color:#506688}.track strong{font-size:34px;color:#142645}.meter{height:9px;border-radius:8px;background:#d9e6f4;overflow:hidden;margin:13px 0}.meter div{height:100%;background:linear-gradient(90deg,#006dff,#56b5ff)}.gold{background:linear-gradient(120deg,#192338,#324572 68%,#687ead);color:#ffe3ad;padding:32px}.gold h1{font-size:36px;color:white;margin-top:14px}.gold p{color:#fff}.gold svg{position:absolute;width:145px;height:145px;stroke-width:1.1;top:26px;right:9%;transform:rotate(10deg);filter:drop-shadow(0 8px 8px #17234355)}.medal{margin:0;display:flex;flex-direction:column;min-height:206px;text-align:center;gap:11px}.medal svg{color:#cb8826;width:46px;height:46px}.medal strong{color:#986418;font-size:18px}summary{cursor:pointer;font-weight:600}details.panel{margin-bottom:10px;padding:19px}details[open] summary{margin-bottom:18px} .cal .dot.today:after{background:white}
+hr{border:0;border-top:1px solid #e7ebf2;margin:22px 0}.foot button{font-size:14px}dialog p{color:#53637c}</style>
+<body><aside id=side></aside><main><header><h1 id=title></h1><div class=flex><div class="flex search" id=search></div><button id=imp onclick="importBox()"></button><button id=add class=primary onclick="edit()"></button></div></header><div id=content></div></main><dialog id=modal></dialog><div id=toast></div>
+<template id=mountain>
+<svg class=art viewBox="0 0 760 218" preserveAspectRatio="none">
+<defs><linearGradient id=m><stop stop-color="#eaf4ff"/><stop offset=".56" stop-color="#eaf4ff" stop-opacity="0"/></linearGradient><linearGradient id=b x2=".3" y2="1"><stop stop-color="#438cff"/><stop offset="1" stop-color="#124ddb"/></linearGradient></defs>
+<circle cx="626" cy="103" r="83" fill="#ffffff45"/><circle cx="626" cy="103" r="66" fill="#ffffff65"/>
+<path fill="#ffffff97" d="M405 87q9-13 23-10q19-32 42 0q17-4 24 10M688 53q8-11 17-9q12-22 28 0q12-1 19 9"/>
+<path fill="#aecfff" d="M220 218L456 117 503 139 565 103 640 144 743 86 760 97V218"/>
+<path fill="#80b4ff" d="M300 218L502 135 553 158 620 132 710 102 760 131V218"/>
+<path fill="#599cff" d="M353 218L525 150 568 119 623 79 760 180V218"/>
+<path fill="url(#b)" d="M623 79L606 128 630 147 578 218H760V168L703 145 670 109Z"/>
+<path fill="#eef8ff" d="M550 132L623 79 670 109 690 132 644 108 649 120 617 96 590 125 595 111Z"/>
+<path fill="#2c79f0" d="M418 218L521 173 579 160 639 192 712 218"/>
+<path fill="#154ecd" d="M545 218L658 181 702 174 760 142V218"/>
+<path d="M623 80V32" stroke="#2356ae" stroke-width="3"/><path fill="#1664ff" d="M624 32C642 22 651 43 674 31L666 44 674 52C655 65 643 44 624 54"/>
+<path stroke="white" stroke-dasharray="5 5" fill="none" d="M451 217Q498 185 550 185T571 159T594 136L620 93"/>
+<path fill="url(#m)" d="M0 0H760V218H0Z"/></svg></template>
+<script>/*XLSX*/
+</script>
+<script>
+const icons={"award":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-award\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" />\n  <circle cx=\"12\" cy=\"8\" r=\"6\" />\n</svg>\n","scale":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-scale\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M7 21h10\" />\n</svg>\n","wallet":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>\n","folders":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-folders\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z\" />\n  <path d=\"M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1\" />\n</svg>\n","layout-grid":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-layout-grid\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" />\n  <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />\n</svg>\n","list":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-list\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 5h.01\" />\n  <path d=\"M3 12h.01\" />\n  <path d=\"M3 19h.01\" />\n  <path d=\"M8 5h13\" />\n  <path d=\"M8 12h13\" />\n  <path d=\"M8 19h13\" />\n</svg>\n","calendar-x":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"m14 13-4 4\" />\n  <path d=\"m10 13 4 4\" />\n</svg>\n","briefcase-business":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-briefcase-business\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 12h.01\" />\n  <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" />\n  <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" />\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />\n</svg>\n","languages":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-languages\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" />\n</svg>\n","palette":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-palette\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" />\n  <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" />\n  <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>\n","graduation-cap":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-graduation-cap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />\n  <path d=\"M22 10v6\" />\n  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />\n</svg>\n","layout-dashboard":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-layout-dashboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" />\n  <rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" />\n  <rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />\n</svg>\n","layers":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-layers\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />\n</svg>\n","calendar-days":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>\n","bookmark":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-bookmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />\n</svg>\n","clock":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6l4 2\" />\n</svg>\n","rocket":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-rocket\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\" />\n  <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\" />\n  <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\" />\n  <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\" />\n</svg>\n","hourglass":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-hourglass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 22h14\" />\n  <path d=\"M5 2h14\" />\n  <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" />\n  <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />\n</svg>\n","trophy":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" />\n  <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" />\n  <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" />\n  <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />\n</svg>\n","circle-minus":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-circle-minus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M8 12h8\" />\n</svg>\n","chart-no-axes-column":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-no-axes-column\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 21v-6\" />\n  <path d=\"M12 21V3\" />\n  <path d=\"M19 21V9\" />\n</svg>\n","file-text":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>\n","chart-spline":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-chart-spline\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\" />\n</svg>\n","code-xml":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-code-xml\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m18 16 4-4-4-4\" />\n  <path d=\"m6 8-4 4 4 4\" />\n  <path d=\"m14.5 4-5 16\" />\n</svg>\n","lightbulb":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-lightbulb\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />\n  <path d=\"M9 18h6\" />\n  <path d=\"M10 22h4\" />\n</svg>\n","blocks":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-blocks\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2\" />\n  <rect x=\"14\" y=\"2\" width=\"8\" height=\"8\" rx=\"1\" />\n</svg>\n","mic":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-mic\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 19v3\" />\n  <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" />\n  <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" />\n</svg>\n","atom":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-atom\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <path d=\"M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5\" />\n  <path d=\"M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5\" />\n</svg>\n","database":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-database\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" />\n  <path d=\"M3 5v14a9 3 0 0 0 18 0V5\" />\n  <path d=\"M3 12a9 3 0 0 0 18 0\" />\n</svg>\n","search":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n</svg>\n","upload":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-upload\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v12\" />\n  <path d=\"m17 8-5-5-5 5\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n</svg>\n","plus":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-plus\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" />\n</svg>\n","chevron-left":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15 18-6-6 6-6\" />\n</svg>\n","chevron-right":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n","x":"<!-- @license lucide-static v1.98.0 - ISC -->\n<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>\n"},I=k=>icons[k]||'',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const names=['竞赛总览','全部竞赛','竞赛日历','待参加','报名中','已参加','等待结果','已获奖','未获奖','综测加分','简历成果','已错过','荣誉墙','参赛性价比','年度预算','同类竞赛'],ico='layout-dashboard layers calendar-days bookmark clock rocket hourglass trophy circle-minus chart-no-axes-column file-text calendar-x award scale wallet folders'.split(' '),colors=['#296cef','#9054e8','#029b8a','#ec841c','#ef5879','#5263d8'],logos='chart-spline code-xml lightbulb blocks mic atom'.split(' ')
+const fields={n:'竞赛名称',s:'竞赛状态',l:'赛事等级',a:'报名开始时间',d:'报名截止时间',t:'比赛时间',end:'比赛结束时间',r:'获奖比例',g:'目标奖项',src:'来源或原表分组',url:'比赛网址',rank:'最终获奖层级',w:'实际奖项',p:'实际分数',target:'目标分数',fee:'费用（元）',split:'费用说明',year:'学年（如 2026–27）',series:'赛事系列',track:'赛道',paid:'已付报名费（元）',cost:'其他支出（元）',bonus:'奖金收入（元）',ref:'Excel 原行号',schedule:'日历节点 · 每行日期与事项，如 2027-01-20 初赛。@a / @d / @t / @end 引用上方四个日期',note:'原表信息与备注'}
+let now=new Date(),date=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),day=n=>date(new Date(now.getFullYear(),now.getMonth(),now.getDate()+n)),month=new Date(now.getFullYear(),now.getMonth(),1),page=0,tab=0,desktop=true
+const vault=chrome.webview.hostObjects.sync.vault
+const format='jingyinli',stamp=()=>new Date().toISOString(),plain=x=>x&&typeof x==='object'&&!Array.isArray(x)
+function check(p){
+if(!plain(p)||!Array.isArray(p.records)||!plain(p.prefs)||!['cards','list'].includes(p.layout))throw Error('备份结构不完整')
+for(let [i,x] of p.records.entries()){
+if(!plain(x)||typeof x.n!=='string'||!x.n.trim()||![3,4,5,6,7,8,11].includes(x.s)||Object.entries(x).some(([k,v])=>!Object.hasOwn(fields,k)||!['string','number'].includes(typeof v)||typeof v==='number'&&!Number.isFinite(v))||['schedule','url','a','d','t','end','note','series','year'].some(k=>x[k]!=null&&typeof x[k]!=='string'))throw Error('第 '+(i+1)+' 条记录格式异常')
+}
+for(let [k,v] of Object.entries(p.prefs))if(!/^v3(goal|budget)/.test(k)||!Number.isFinite(Number(v))||Number(v)<0||!['string','number'].includes(typeof v))throw Error('目标或预算无效')
+return p}
+const pack=(records,prefs,layout)=>check({records,prefs,layout})
+let raw,db,blocked='',pendingRestore
+try{
+raw=vault.Load()
+if(raw){
+db=JSON.parse(raw)
+if(db.schema!==1||!Array.isArray(db.history))throw Error('本地版本不兼容')
+check(db.current);db.history.forEach(h=>check(h.payload))
+}else{
+db={schema:1,current:pack([],{},'cards'),history:[],time:stamp(),origin:'Windows 本地数据库'}
+}
+}catch(e){blocked=e.message;db={current:{records:[],prefs:{},layout:'cards'},history:[]}}
+let data=db.current.records,view=db.current.layout
+function warn(s){pop('未写入数据','<p>'+esc(s)+'</p><button onclick="settings()">查看备份与恢复</button>')}
+function commit(payload,reason){
+try{
+if(blocked)throw Error(blocked)
+check(payload)
+let next={schema:1,time:stamp(),origin:db.origin,current:payload,history:[{time:stamp(),reason,payload:db.current},...db.history].slice(0,10)}
+let t=JSON.stringify(next)
+let err=vault.Save(raw,t,portable(payload),reason==='恢复存档'&&raw?portable(db.current):'')
+if(err)throw Error(err)
+raw=t;db=next;data=payload.records;view=payload.layout
+}catch(e){warn(e.message+'。原存档未覆盖。');return false}
+modal.close();render();toast.textContent='已保存 · 可从备份中心回退';clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2200)
+
+return true}
+function save(a){return commit({...db.current,records:a},'修改竞赛')}
+function layoutTo(v){if(v!==view)commit({...db.current,layout:v},'切换视图')}
+function setValue(k){let name='v3'+k+yr;pop(k==='goal'?'综测目标（分）':'预算（元）','<form id=plan><p>'+esc(yr)+' 学年</p><input id=amount type=number min=0.01 step=0.01 required value="'+esc(db.current.prefs[name])+'"> <button class=primary>保存</button></form>');plan.onsubmit=e=>{e.preventDefault();commit({...db.current,prefs:{...db.current.prefs,[name]:amount.value}},'修改目标或预算')}}
+function digest(obj){return vault.Hash(JSON.stringify(obj))}
+function portable(payload){
+let f={format,schema:1,version:'4.0',created:stamp(),payload:check(payload)}
+return JSON.stringify({...f,checksum:digest(f)},null,2)}
+async function encode(p){return portable(p)}
+async function decode(t){
+let {checksum,...f}=JSON.parse(t)
+if(f.format!==format||f.schema!==1)throw Error('文件类型或版本不兼容，请使用竞引力完整备份')
+if(await digest(f)!==checksum)throw Error('文件校验失败，内容可能损坏')
+return {payload:check(f.payload),time:f.created}}
+function filename(){return '竞引力-V4.0-'+stamp().replace(/[:.]/g,'-')+'.json'}
+function download(t,n){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function backup(){try{download(await encode(db.current),filename())}catch(e){alert('备份失败：'+e.message)}}
+function settings(){
+if(blocked){pop('本地存档读取失败','<p>'+esc(blocked)+'。已停止写入，请保留原文件，不要清理浏览器。</p><button id=rescue>导出原始存档供排查</button>');rescue.onclick=()=>download(raw||'','原始存档.json');return}
+pop('备份与恢复　·　V4.0','<p>'+esc(db.origin)+'<br>当前 '+data.length+' 条竞赛 · '+points()+' 分 · '+Object.keys(db.current.prefs).length+' 项学年设置</p><div class=flex><button class=primary onclick="backup()">下载完整备份</button><button onclick="restoreFile.click()">导入 V3.1 / 恢复备份</button><input hidden type=file id=restoreFile accept=".json" onchange="loadBackup(this.files[0])"><button onclick="out(data)">导出 Excel</button></div><p>换文件或电脑前下载 JSON，在新版选择「从备份恢复」。包含全部记录、日历、目标、预算和视图。文件含私人信息，请妥善保存。Excel 仅供查阅或追加。</p><hr><h3>磁盘自动备份</h3><p>每次保存时自动写入 SQLite 并生成独立 JSON 备份。保留最近 60 份，恢复前另存快照。程序升级时继续使用原数据库。</p><button onclick="vault.Folder()">打开自动备份文件夹</button><hr><h3>本机回退 · 最近 10 次保存前</h3><p>建议定期另存一份完整备份到其他磁盘。</p>'+ (db.history.map((h,i)=>'<button class=line onclick="previewRestore(db.history['+i+'])"><span class=grow>'+esc(h.reason)+'前　'+esc(new Date(h.time).toLocaleString())+'</span>'+h.payload.records.length+' 条　预览</button>').join('')||'<small>首次修改后生成回退记录</small>'))}
+async function loadBackup(file){if(!file)return;try{previewRestore(await decode(await file.text()))}catch(e){pop('无法恢复','<p>'+esc(e.message)+'。未更改当前数据。</p><button onclick="settings()">返回</button>')}}
+function previewRestore(h){
+pendingRestore=h.payload
+let a=h.payload.records;pop('确认恢复整份存档','<p>'+esc(new Date(h.time).toLocaleString())+'</p><p>竞赛数量　'+data.length+' → '+a.length+'<br>综测总分　'+points()+' → '+sum(a,'p')+'<br>学年设置　'+Object.keys(h.payload.prefs).length+' 项</p><p>'+a.slice(0,4).map(x=>esc(x.n)).join('<br>')+'</p><p>恢复会替换当前数据，不会追加重复记录。替换前的内容将保存到本机回退记录。</p><button onclick="settings()">取消</button> <button class=primary id=confirmRestore onclick="if(commit(pendingRestore,\'恢复存档\'))go(0)">确认替换</button>')}
+
+const count=s=>data.filter(x=>x.s===s).length,points=()=>+data.reduce((a,x)=>a+(Number(x.p)||0),0).toFixed(2)
+function go(i){window.scrollTo(0,0);selected="";page=i;tab=0;q.value='';render()}
+function nav(i){return '<button class="nav '+(page===i?'on':'')+'" onclick="go('+i+')">'+I(ico[i])+names[i]+(i>=3&&(i<=8||i===11)?'<b>'+count(i)+'</b>':'')+'</button>'}
+search.innerHTML=I('search')+'<input id=q placeholder="搜索竞赛" oninput="render()">'
+imp.innerHTML=I('upload')+'导入';add.innerHTML=I('plus')+'添加竞赛'
+let events
+function render(){
+side.innerHTML='<div class=logo><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#246bfa"/><path fill="white" d="M5 29L18 9H25L12 29ZM16 29L26 14L35 29H28L26 25L23 29Z"/></svg>竞引力</div>'+[0,1,2].map(nav).join('')+'<small class=group>竞赛进度</small>'+[3,4,5,6,7,8,11].map(nav).join('')+'<small class=group>我的成果</small>'+[9,12,10,13,14,15].map(nav).join('')+'<div class=foot><button class=nav onclick="settings()">'+I('database')+'备份与恢复</button></div>'
+title.textContent=q.value?'搜索结果':names[page]
+events=agenda();if(!q.value&&[2,9,12,13,14,15].includes(page)){content.innerHTML=pageView();return}
+let soon=events.filter(e=>e.d>=day(0)),home=!q.value&&!page,cal=!q.value&&page===2
+let hero='<section class=hero>'+mountain.innerHTML+'<div class=eyebrow>个人竞赛库　 ·　 V4.0</div><div class=stats>'+[1,6,7,9].map((s,j)=>'<button onclick="go('+s+')"><span>'+I(ico[s])+['全部竞赛','等待结果','已获奖','综测加分'][j]+'</span><strong>'+[data.length,count(6),count(7),points()][j]+'</strong></button>').join('')+'</div></section>'
+let list=data.map((x,i)=>({...x,i})).filter(x=>q.value?x.n.toLowerCase().includes(q.value.toLowerCase()):home?!tab||x.s===tab:page===1||page===9&&x.p!==""&&x.p!=null||x.s===(page===10?7:page))
+
+let toggle='<div class="flex switch">'+['cards','list'].map((v,i)=>'<button title="'+(i?'列表视图':'卡片视图')+'" class="'+(view===v?'active':'')+'" onclick="layoutTo(this.value)" value="'+v+'">'+I(i?'list':'layout-grid')+'</button>').join('')+'</div>'
+let tabs='<div class="flex tabs">'+[0,3,6,7,11].map(s=>'<button class="'+(tab===s?'on':'')+'" onclick="tab='+s+';render()">'+(s?names[s]:'全部')+'</button>').join('')+'</div>'
+content.innerHTML=cal?'<div class=columns><section class=panel><h2>本月日程</h2>'+eventList(events.filter(e=>e.d.startsWith(date(month).slice(0,7))))+'</section><section class=panel>'+calendar()+'</section></div>':(home?hero:'')+'<div class="flex between tools">'+(home?tabs:'<h2>'+list.length+' 条记录'+(page===9&&!q.value?'　共 '+points()+' 分':'')+'</h2>')+'<div class=flex>'+(page===10&&!q.value?'<button class=link onclick="resume()">生成简历文本</button>':'')+toggle+'</div></div>'+(list.length?'<div class="'+view+'">'+list.map(row).join('')+'</div>':empty)
+}
+const empty='<div class=empty>暂无记录</div>'
+
+function row(x){
+let i=x.i,s=x.s,j=/英语|外语|外研/.test(x.n)?1:/设计|广告|艺术/.test(x.n)?2:/数|统计/.test(x.n)?3:/创新|创业/.test(x.n)?0:/计算|信息|软件/.test(x.n)?4:5
+let e=events.find(e=>e.i===i&&e.d>=day(0)),v=e?e.v+' '+e.d:x.t||x.l||[x.w,x.fee!==''&&x.fee!=null?(+x.fee?'报名费 ¥'+x.fee:'免报名费'):'',x.ref?'原表第 '+x.ref+' 行':x.src].filter(Boolean).join('　·　')||'待补充'
+let a=x.target!==''&&x.target!=null?'目标 '+esc(x.target)+' 分':'目标待定',b=x.p!==''&&x.p!=null?'实得 '+esc(x.p)+' 分':x.url?'已收录网址':''
+return '<button class=item onclick="edit('+i+')"><span class=badge style="--c:'+colors[j]+'">'+I(['briefcase-business','languages','palette','chart-spline','code-xml','graduation-cap'][j])+'</span><span class=tag style="--c:'+({3:'#53647a',6:'#007aff',7:'#bf7200',11:'#d24442'}[s]||'#008579')+'">'+I(ico[s])+names[s]+'</span><span class=desc><b title="'+esc(x.n)+'">'+esc(x.n)+'</b><small>'+esc(v)+'</small></span><span class=meta><span>'+a+'</span><em>'+b+'</em></span></button>'
+}
+const levels=['国家级','省级','校级'],years=()=>[...new Set(['2026–27',...data.map(x=>x.year||'未指定')])],all=()=>data.map((x,i)=>({...x,i}))
+let yr='2026–27',selected='',metric=0
+const sum=(a,k)=>+a.reduce((t,x)=>t+(Number(x[k])||0),0).toFixed(2),ratings=x=>Number(String(x.r||'').replace('%','')),valid=x=>x.r!=null&&x.r!==''&&ratings(x)>0&&ratings(x)<=100&&x.target!==''&&Number(x.target)>0&&x.fee!==''&&Number(x.fee)>=0
+function agenda(){
+let a=[]
+data.forEach((x,i)=>{
+let keys={a:'报名开始',d:'报名截止',t:'比赛开始',end:'比赛结束'}
+function put(d,v){if(!d)return
+if(!/^\d{4}-\d\d(-\d\d)?$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,d.length)!==d){v=(d==='?'?'':d+' ')+v;d='?'}
+a.push({i,d,v})}
+for(let line of (x.schedule||'').split('\n')){
+let [k,...v]=line.trim().split(/\s+/)
+if(k.startsWith('@')&&Object.hasOwn(keys,k.slice(1))){delete keys[k.slice(1)];put(x[k.slice(1)],v.join(' '))}
+else put(k,v.join(' '))
+}
+for(let k in keys)put(x[k],keys[k])
+})
+return a.sort((a,b)=>a.d.localeCompare(b.d))}
+function calPage(){
+let m=date(month).slice(0,7),a=events.filter(e=>e.d.startsWith(m)),unclear=events.filter(e=>e.d==='?')
+function lines(ar){return ar.map(({d,v,i})=>'<button class="line" onclick="edit('+i+')"><b style="color:#0071e3">'+(d==='?'?'待核对':d.length===7?'整月待定':d.slice(5).replace('-',' / '))+'</b><span class=grow>'+esc(data[i].n)+'<small>'+esc(v)+'</small></span>'+I('chevron-right')+'</button>').join('')||empty}
+return '<div class=columns><section class=panel><div class="flex between"><h2>'+esc(selected||m)+' · 日程</h2><button class=link onclick="selected=\'\';render()">全月 '+a.length+' 项</button></div>'+lines(selected?a.filter(e=>e.d===selected):a)+'</section><div><section class=panel>'+calendar()+'<select style="margin-top:15px;width:100%" onchange="month=new Date(this.value+\'-01T12:00\');selected=\'\';render()">'+[...new Set([m,...events.filter(e=>e.d!=='?').map(e=>e.d.slice(0,7))])].sort().map(s=>'<option '+(m===s?'selected':'')+'>'+s+'</option>').join('')+'</select><p>圆点标记日程节点。选择日期查看当天安排，点击赛事可修订时间。</p></section><section class=panel><h2>日期待核对</h2>'+lines(unclear)+'</section></div></div>'}
+function block(title,body){return '<section class=panel><h2>'+esc(title)+'</h2>'+body+'</section>'}
+function line(x,a,b=''){return '<button class=line onclick="edit('+x.i+')"><span class=grow>'+esc(x.n)+'<small>'+esc(a)+'</small></span><b>'+esc(b)+'</b>'+I('chevron-right')+'</button>'}
+function bar(label,n,v,keyName){
+return '<section class="panel track"><div class="flex between"><h2>'+label+'</h2><button class=link onclick="setValue(\''+keyName+'\')">设置'+(keyName==='goal'?'目标':'预算')+'</button></div><strong>'+n+'</strong> / '+(v||'未设置')+'<div class=meter><div style="width:'+Math.min(100,v?n/v*100:0)+'%"></div></div>'+(v?(100*n/v).toFixed(1)+'%　'+(n>v?'超出 ':'剩余 ')+Math.abs(v-n).toFixed(2):'点击右上角设置本学年计划')+'</section>'}
+function pageView(){
+if(page===2)return calPage()
+let a=all(),y=a.filter(x=>(x.year||'未指定')===yr),top='<div class="tools flex between"><select onchange="yr=this.value;render()">'+years().map(v=>'<option value="'+esc(v)+'" '+(v===yr?'selected':'')+'>'+esc(v)+' 学年</option>').join('')+'</select><small>点击竞赛编辑资料</small></div>'
+if(page===9){
+let z=y.filter(x=>x.p!==''&&x.p!=null).sort((a,b)=>b.p-a.p)
+return top+bar('学年综测加分',sum(z,'p'),+db.current.prefs['v3goal'+yr],'goal')+levels.concat('层级待确认').map(t=>{
+let arr=z.filter(x=>(levels.includes(x.rank)?x.rank:'层级待确认')===t)
+return block(t+'　·　'+arr.length+' 项　'+sum(arr,'p')+' 分',arr.map(x=>line(x,x.w||names[x.s]+' · 奖项未填','+'+x.p+' 分')).join('')||'<p>暂无已确认记录</p>')}).join('')}
+if(page===12){
+let z=y.filter(x=>x.s===7)
+return top+'<div class="hero gold"><div>荣誉墙　 /　 '+esc(yr)+'</div><h1>'+z.length+' 项荣誉</h1><p>'+levels.map(l=>l+' '+z.filter(x=>x.rank===l).length).join('　　 ')+'　　待确认 '+z.filter(x=>!levels.includes(x.rank)).length+'</p>'+I('trophy')+'</div><div class=cards>'+z.map(x=>'<button class="medal panel" onclick="edit('+x.i+')">'+I('award')+'<strong>'+esc(x.w||'奖项待补录')+'</strong><b>'+esc(x.n)+'</b><small>'+esc(x.rank||'层级待确认')+'　·　'+esc(x.p===''||x.p==null?'分数待填':x.p+' 分')+'</small></button>').join('')+'</div>'}
+if(page===13){
+let z=y.filter(x=>[3,4].includes(x.s)),score=x=>Number(x.target)*ratings(x)/100
+let ready=z.filter(valid).sort((a,b)=>metric?Number(a.fee)-Number(b.fee)||score(b)-score(a):score(b)-score(a))
+return top+block('参赛性价比','<p>参考分 = 目标分数 × 获奖比例。比例按百分数填写，仅供比较，不代表个人获奖概率。费用按表中个人金额计算。</p><select onchange="metric=this.selectedIndex;render()"><option>参考分从高到低</option><option '+(metric?'selected':'')+'>费用从低到高</option></select>'+ (ready.map(x=>line(x,'¥'+x.fee+'　目标 '+x.target+' 分　获奖比例 '+ratings(x)+'%　'+(+x.fee?'每参考分 ¥'+(x.fee/score(x)).toFixed(2):'免报名费'),score(x).toFixed(2)+' 参考分')).join('')||'<p>还没有资料齐全的待报名赛事。点击下方记录补充数据即可比较。</p>'))+block('待补充 · '+(z.length-ready.length)+' 项',z.filter(x=>!valid(x)).map(x=>line(x,'费用 '+(x.fee||'待填')+'　目标 '+(x.target||'待填')+'　获奖比例 '+(x.r||'待填'),'编辑')).join(''))}
+if(page===14){
+let n=sum(y,'paid')+sum(y,'cost'),b=sum(y,'bonus')
+return top+bar('实际支出（元）',+n.toFixed(2),+db.current.prefs['v3budget'+yr],'budget')+block('费用与奖金','<p>原表报名费合计 ¥'+sum(y,'fee')+'　　已付报名费 ¥'+sum(y,'paid')+'　　其他支出 ¥'+sum(y,'cost')+'　　奖金 ¥'+b+'　　净支出 ¥'+(n-b).toFixed(2)+'</p><p>原表费用仅作参考。点击比赛填入已付金额后计入预算。</p>'+y.sort((a,b)=>(+b.fee||0)-(+a.fee||0)).map(x=>line(x,'报名费 '+(x.fee==null||x.fee===''?'待填':'¥'+x.fee)+'　其他支出 ¥'+(x.cost||0)+'　奖金 ¥'+(x.bonus||0),x.paid==null||x.paid===''?'付款待确认':'已付 ¥'+x.paid)).join(''))}
+if(page===15){
+let series=new Map;for(let x of a){let k=x.series||'未归档';if(!series.has(k))series.set(k,[]);series.get(k).push(x)}
+return '<p>按赛事系列汇总各学年与赛道。初始分组根据名称整理，编辑「赛事系列」即可调整，不合并原始记录。</p>'+[...series].sort(([a],[b])=>Number(a==='未归档')-Number(b==='未归档')).map(([k,z])=>'<details class=panel><summary>'+esc(k)+'　·　'+z.length+' 条</summary>'+z.sort((a,b)=>String(b.year).localeCompare(a.year)).map(x=>line(x,(x.year||'未指定')+'　'+(x.track||x.src),names[x.s])).join('')+'</details>').join('')}
+}
+
+function calendar(){let y=month.getFullYear(),m=month.getMonth();return '<div class="flex between"><h2>'+y+' 年 '+(m+1)+' 月</h2><div>'+[-1,1].map(i=>'<button class=link onclick="selected=String();month.setMonth(month.getMonth()+('+i+'));render()">'+I('chevron-'+(i<0?'left':'right'))+'</button>').join('')+'</div></div><div class=cal>'+[...'一二三四五六日'].map(v=>'<small>'+v+'</small>').join('')+'<i></i>'.repeat((month.getDay()+6)%7)+Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>{let d=date(new Date(y,m,i+1));return '<button onclick="selected=this.title;render()" title="'+d+'" class="'+(day(0)===d?'today ':'')+(events.some(e=>e.d===d)?'dot':'')+'">'+(i+1)+'</button>'}).join('')+'</div>'}
+function eventList(a){return a.map(({d,v,i})=>{let n=(Date.parse(d)-Date.parse(day(0)))/864e5;return '<div class="flex event" onclick="edit('+i+')"><div class=date>'+Number(d.slice(5,7))+'月<b>'+d.slice(-2)+'</b></div><div class=grow><div class=name>'+esc(data[i].n)+'</div><small>'+v+'　<span style="color:'+(n<=3?'#f06543':'var(--blue)')+'">'+(n<0?'已过':n?'还剩 '+n+' 天':'今天')+'</span></small></div></div>'}).join('')||empty}
+function daily(d){pop(d,eventList(events.filter(e=>e.d===d)))}
+function pop(t,h){modal.innerHTML='<div class="flex between"><h2>'+t+'</h2><button class=link onclick="modal.close()">'+I('x')+'</button></div>'+h;modal.showModal();modal.scrollTop=0}
+let timer
+function edit(i=-1){let x=data[i]||{s:3,year:yr,src:'微信公众号'},opt=(s)=>'<option value="'+s+'" '+(x.s===s?'selected':'')+'>'+names[s]+'</option>'
+pop(i<0?'添加竞赛':'竞赛详情','<form id=f><div class=form>'+Object.entries(fields).map(([k,v])=>'<label class="'+(['n','note','schedule'].includes(k)?'wide':'')+'">'+v+(k==='s'?'<select name=s onchange="resultFields()">'+[3,4,5,6,7,8,11].map(opt).join('')+'</select>':k==='rank'?'<select name=rank><option value="">待确认</option>'+levels.map(l=>'<option '+(x.rank===l?'selected':'')+'>'+l+'</option>').join('')+'</select>':k==='schedule'?'<textarea name=schedule rows=4>'+esc(x.schedule)+'</textarea>':k==='note'?'<textarea rows=4 name=note>'+esc(x.note)+'</textarea>':'<input name="'+k+'" '+(k==='n'?'required pattern=".*\\S.*"':'')+' type="'+(['a','d','t','end'].includes(k)?'date':['p','paid','cost','bonus','fee'].includes(k)?'number" min="0" step="0.01':'text')+'" value="'+esc(x[k])+'">')+'</label>').join('')+'</div><div class="flex between"><div>'+(i>=0?'<button type=button class=link onclick="if(confirm(\'删除这条竞赛记录？\'))save(data.filter((_,i)=>i!=='+i+'))">删除</button>':'')+(/^https?:\/\//i.test(x.url)?'<a target=_blank rel=noopener href="'+esc(x.url)+'">打开网址</a>':'')+'</div><div class=flex>'+(i>=0&&x.s<7?'<button type=button onclick="finish()">'+(x.s<5?'已报名':'完成比赛')+'</button>':'')+'<button class=primary>保存</button></div></div></form>')
+resultFields()
+f.onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(f));o.s=+o.s;if(o.s!==7){o.w='';o.rank=''}o.p=o.p===''?'':+o.p||0;let a=data.slice();if(i<0)a.unshift(o);else a[i]=o;if(!save(a))return;if(i<0||x.s!==o.s&&page!==9)go(o.s)}
+}
+function resultFields(){for(let k of ['w','rank'])f.elements[k].parentNode.hidden=f.elements.s.value!=7}
+function finish(){if(f.elements.s.value<5){f.elements.s.value=5;f.requestSubmit();return}let box=document.createElement('div');box.className='flex';box.innerHTML='比赛结果'+[6,7,8].map(s=>'<button type=button onclick="f.elements.s.value='+s+';resultFields();this.parentNode.remove();'+(s===7?'f.elements.w.focus()':'f.requestSubmit()')+'">'+names[s]+'</button>').join('');f.append(box);box.scrollIntoView()}
+function resume(){pop('简历成果','<p>可编辑后复制到简历中</p><textarea style="width:100%" rows=12 id=cv>'+esc(data.filter(x=>x.s===7).map(x=>[x.t,x.n,x.rank,x.w].filter(Boolean).join('　')).join('\n\n'))+'</textarea><button class=primary onclick="cv.select();document.execCommand(\'copy\')">复制文本</button>')}
+function importBox(){pop('从 Excel 导入','<p>读取首个工作表，首行为列名。请使用可信文件。</p><input type=file accept=".xlsx,.xls,.csv" onchange="readFile(this.files[0])"><button class=link onclick="out([])">下载空白模板</button><div id=preview></div>')}
+async function readFile(file){if(!file)return;try{let b=XLSX.read(await file.arrayBuffer(),{cellDates:true}),[h,...a]=XLSX.utils.sheet_to_json(b.Sheets[b.SheetNames[0]],{header:1,blankrows:false}),aliases={n:['赛事名称','比赛名称','名称'],l:['级别','等级'],d:['报名截止日期','报名截止'],t:['比赛日期','比赛开始时间'],s:['状态'],url:['官网','网址'],p:['加分']};let col=Object.keys(fields).map(k=>h.findIndex(v=>[fields[k],...aliases[k]||[]].includes(String(v).trim())));if(col[0]<0)throw Error();pending=a.filter(r=>r[col[0]]).map(r=>{let x={};Object.keys(fields).forEach((k,i)=>{let v=r[col[i]];x[k]=v instanceof Date?date(v):String(v??'')});x.s=[3,4,5,6,7,8,11].includes(names.indexOf(x.s))?names.indexOf(x.s):3;x.p=x.p===''?'':Number(x.p)||0;return x});preview.innerHTML='<p>识别列：'+Object.values(fields).filter((v,i)=>col[i]>=0).join('、')+'。未识别状态默认为待参加。</p><div style="max-height:260px;overflow:auto">'+pending.map(x=>'<p>'+esc([x.n,names[x.s],x.l,x.d,x.t].join('　'))+'</p>').join('')+'</div><button class=primary onclick="if(save(pending.concat(data)))go(1)">追加 '+pending.length+' 场竞赛</button>'}catch{preview.textContent='无法读取，请检查文件及首行的“竞赛名称”列。'}}
+render()
+if(blocked)settings()
+else if(!raw)pop('欢迎使用竞引力 4.0','<p>从网页版迁移时，请先在 V3.1 的「备份与恢复」中下载完整 JSON。导入会保留竞赛、日程、目标、预算与显示偏好。</p><input hidden id=welcomeFile type=file accept=".json" onchange="loadBackup(this.files[0])"><button class=primary onclick="welcomeFile.click()">导入 V3.1 完整备份</button> <button onclick="modal.close()">从空白开始</button>')
+/*TEST*/
+</script></body></html>
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "{}"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright (C) 2012-present   SheetJS LLC
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
